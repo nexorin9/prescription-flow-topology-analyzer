@@ -1,0 +1,36 @@
+{
+  "name": "prescription-flow-topology-analyzer",
+  "version": "1.0.0",
+  "description": "门诊处方流转拓扑异常检测器 - CLI工具",
+  "main": "dist/index.js",
+  "bin": {
+    "prescription-flow": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src-ts/index.ts",
+    "simulate": "ts-node src-ts/commands/simulate.ts",
+    "analyze": "ts-node src-ts/commands/analyze.ts",
+    "report": "ts-node src-ts/commands/report.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "axios": "^1.6.2",
+    "chalk": "^4.1.2",
+    "fs-extra": "^11.2.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.5",
+    "@types/fs-extra": "^11.0.4",
+    "ts-node": "^10.9.2",
+    "vitest": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

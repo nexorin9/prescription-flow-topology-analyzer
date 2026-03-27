@@ -1,0 +1,108 @@
+## 2026-03-27 - Task 20: 端到端集成测试
+
+### 任务列表
+- [x] 1. 创建项目子目录和初始化
+- [x] 2. 初始化 Python 项目结构
+- [x] 3. 初始化 TypeScript/Node.js CLI 项目结构
+- [x] 4. 数据模型定义
+- [x] 5. 数据模拟器实现
+- [x] 6. 拓扑构建器实现
+- [x] 7. 特征提取器实现
+- [x] 8. 规则异常检测引擎
+- [x] 9. 统计异常检测引擎
+- [x] 10. LLM 报告生成器
+- [x] 11. Python CLI 主命令实现
+- [ ] 12. TypeScript CLI 主命令框架
+- [ ] 13. TypeScript CLI 交互界面
+- [ ] 14. 科室流转指纹分析
+- [x] 15. 流转路径可视化
+- [ ] 16. 异常根因分析模块
+- [x] 17. 报告导出功能
+- [ ] 18. Python 单元测试
+- [ ] 19. TypeScript 单元测试
+- [x] 20. 端到端集成测试
+- [ ] 21. CLI 帮助文档和错误提示
+- [ ] 22. 项目依赖安装验证
+- [ ] 23. README 使用文档完善
+- [ ] 24. 发布前清理
+
+### 当前进度
+- Task 20: 完成 - 端到端集成测试：
+  - 创建 scripts/e2e_test.sh 端到端测试脚本
+  - 测试 simulate 命令：生成 100 条数据（含 12% 异常率）
+  - 测试 analyze 命令：成功分析数据，检测到 21 个异常
+  - 测试 report markdown 命令：成功生成 Markdown 报告
+  - 测试 report csv 命令：成功生成 CSV 报告（22 行）
+  - 测试 fallback 报告生成（无 LLM）：正常工作
+  - 验证所有输出文件内容正确
+  - 全部测试通过
+
+- Task 17: 完成 - 报告导出功能：
+- Task 17: 完成 - 报告导出功能：
+  - 创建 src/prescription_flow/report_exporter.py 实现 ReportExporter 类
+  - generate_metadata(): 生成报告元数据（分析时间、数据源、异常率等）
+  - generate_summary_section(): 生成汇总统计节
+  - generate_anomaly_detail_section(): 生成单条异常详情节
+  - export_to_json(): 导出 JSON 格式报告
+  - export_to_csv(): 导出 CSV 格式报告
+  - export_to_markdown(): 导出 Markdown 格式报告
+  - export_to_html(): 导出 HTML 格式报告（可选）
+  - 测试验证通过：所有导出方法均正常工作
+
+- Task 15: 完成 - 流转路径可视化：
+  - 创建 src/prescription_flow/visualizer.py 实现 AsciiTopologyVisualizer 类
+  - visualize_single_flow(): 单张处方 ASCII 拓扑图
+  - visualize_anomaly_flow(): 异常处方可视化（标记异常节点/边）
+  - visualize_dept_pattern(): 科室级典型路径 ASCII 图
+  - generate_flow_timeline(): 时间线视角流转图（横向时间轴）
+  - generate_hop_duration_chart(): 每跳耗时 ASCII 柱状图
+  - generate_multi_flow_comparison(): 多条处方流转对比图
+  - export_to_text(): 导出到文本文件
+  - 测试验证通过：所有可视化方法均正常工作
+
+- Task 11: 完成 - Python CLI 主命令实现：
+  - 创建 src/prescription_flow/__main__.py 作为 CLI 入口
+  - 使用 argparse 实现子命令框架
+  - simulate 子命令：生成模拟数据（--output, --count, --anomaly-rate, --seed）
+  - analyze 子命令：分析流转数据（--input, --output, --llm, --no-statistical）
+  - report 子命令：生成报告（--input, --output, --format json|csv|markdown, --llm, --no-llm）
+  - config 子命令：显示/设置配置（--set KEY=VALUE）
+  - 全局选项：--verbose, --quiet, --version
+  - 测试验证通过：simulate、analyze、report、config 命令均正常工作
+
+- Task 10: 完成 - LLM 报告生成器：
+  - LLMReportGenerator 类在 src/prescription_flow/report_generator.py
+  - build_prompt(): 构建 LLM prompt
+  - generate_narrative(): 生成自然语言异常描述
+  - generate_summary_report(): 生成汇总报告
+  - explain_anomaly_type(): 解释异常类型及典型案例
+  - generate_dept_analysis(): 生成科室级分析
+  - fallback_generate(): 无 API key 时使用模板生成
+
+- Task 9: 完成 - 统计异常检测引擎：
+  - StatisticalAnomalyDetector 类在 src/prescription_flow/anomaly_detector.py
+  - fit(): 训练 Isolation Forest
+  - predict(): 预测异常标签
+  - compute_zscore_anomalies(): Z-score 异常检测
+  - get_anomaly_scores(): 返回异常分数
+  - combine_rule_and_statistical(): 融合规则和统计结果
+  - rank_anomalies(): 按严重程度排序
+
+- Task 8: 完成 - 规则异常检测引擎：
+  - RuleBasedDetector 类在 src/prescription_flow/anomaly_detector.py
+  - detect_skip_anomaly(): 检测跳步（缺少必需环节、直接跳步）
+  - detect_backflow_anomaly(): 检测时间逆流
+  - detect_timeout_anomaly(): 检测单环节超时
+  - detect_total_timeout_anomaly(): 检测总流转超时
+  - detect_orphan_events(): 检测孤立事件
+  - aggregate_rule_results(): 汇总所有规则检测结果
+
+### 测试验证
+- `python -m prescription_flow.__main__ --help` - CLI 帮助正常显示
+- `python -m prescription_flow.__main__ simulate --count 20 --output data/test_flows.csv` - 成功生成20条数据
+- `python -m prescription_flow.__main__ analyze --input data/test_flows.csv --output data/report.json` - 成功分析并检测5个异常
+- `python -m prescription_flow.__main__ report --input data/report.json --format markdown --output data/test_report.md` - 成功生成Markdown报告
+- `python -m prescription_flow.__main__ report --input data/report.json --format csv --output data/test_report.csv` - 成功生成CSV报告
+- `python -m prescription_flow.__main__ config` - 成功显示配置
+- `python -m prescription_flow.__main__ --verbose simulate --count 5 --output data/verbose_test.csv` - verbose日志正常
+- `python -m prescription_flow.__main__ --quiet simulate --count 5 --output data/quiet_test.csv` - quiet模式正常抑制INFO日志
